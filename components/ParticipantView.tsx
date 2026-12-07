@@ -62,7 +62,7 @@ export default function ParticipantView() {
 
   function startExperiment() {
     if (images.length === 0) return
-    setShuffledImages(shuffle(images).slice(0, 6))
+    setShuffledImages(shuffle(images))
     setIsComplete(false)
     setIsInIntake(true)
   }
