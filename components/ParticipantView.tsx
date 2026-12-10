@@ -15,7 +15,7 @@ interface Experiment {
 }
 
 // 참가자 한 명이 평가하는 사진 수. 업로드된 사진 중에서 무작위로 고른다.
-const IMAGES_PER_PARTICIPANT = 3
+const IMAGES_PER_PARTICIPANT = 6
 
 function shuffle<T>(array: T[]): T[] {
   const arr = [...array]
