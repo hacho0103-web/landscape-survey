@@ -14,6 +14,9 @@ interface Experiment {
   imageOrder: string[]
 }
 
+// 참가자 한 명이 평가하는 사진 수. 업로드된 사진 중에서 무작위로 고른다.
+const IMAGES_PER_PARTICIPANT = 3
+
 function shuffle<T>(array: T[]): T[] {
   const arr = [...array]
   for (let i = arr.length - 1; i > 0; i--) {
@@ -62,7 +65,7 @@ export default function ParticipantView() {
 
   function startExperiment() {
     if (images.length === 0) return
-    setShuffledImages(shuffle(images))
+    setShuffledImages(shuffle(images).slice(0, IMAGES_PER_PARTICIPANT))
     setIsComplete(false)
     setIsInIntake(true)
   }
